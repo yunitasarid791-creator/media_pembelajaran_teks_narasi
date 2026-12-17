@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pembuat QR Media Pembelajaran</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>body{font-family:system-ui,sans-serif;background:#fff8e7;color:#2b2d42;max-width:760px;margin:0 auto;padding:16px;text-align:center}h1{color:#2f8f22}input{width:100%;padding:12px;font-size:1rem;border:3px solid #ffd9a0;border-radius:12px}button,a.d{background:#ff7a00;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;margin:10px 4px 0;font-size:1rem}#q{display:flex;justify-content:center;margin-top:16px}#q>div{background:#fff;padding:14px;border-radius:16px;box-shadow:0 4px 0 #ffd9a0}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}.c{background:#fff;border-radius:16px;padding:10px;box-shadow:0 4px 0 #ffd9a0}.c div{display:flex;justify-content:center}</style></head><body>
+<h1>Pembuat QR Media Pembelajaran</h1>
+<p>Tempel alamat web media pembelajaran Anda (contoh: <b>https://namaanda.github.io/teks-narasi/</b>), lalu tekan tombol. Hasilnya <b>satu QR Code</b> yang langsung membuka media.</p>
+<input id="u" placeholder="https://..." inputmode="url"><button onclick="mk()">Buat QR Code</button>
+<div id="q"></div><div id="d"></div>
+<p style="margin-top:24px"><label><input type="checkbox" id="x" style="width:auto" onchange="mk()"> Tampilkan juga QR per bagian (Kegiatan, Video, Audio, Game, Kuis, Evaluasi)</label></p><div class="g" id="g"></div>
+<script>
+const I=[['Kegiatan','#kegiatan'],['Video','#video'],['Audio','#audio'],['Game','#game'],['Kuis','#kuis'],['Evaluasi','#evaluasi']];
+function dl(el,a,name){setTimeout(()=>{const cv=el.querySelector('canvas');if(cv){a.href=cv.toDataURL('image/png');a.download=name}},300)}
+function mk(){let u=document.getElementById('u').value.trim().split('#')[0];if(!/^https?:\/\//.test(u))return alert('Alamat harus diawali https://');
+const q=document.getElementById('q');q.innerHTML='<div></div>';new QRCode(q.firstChild,{text:u,width:300,height:300,colorDark:'#1b4d1b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+document.getElementById('d').innerHTML='<a class="d" id="da">Unduh QR (PNG)</a>';dl(q,document.getElementById('da'),'QR_Media_Pembelajaran.png');
+const g=document.getElementById('g');g.innerHTML='';if(!document.getElementById('x').checked)return;
+I.forEach((x,i)=>{const c=document.createElement('div');c.className='c';c.innerHTML='<b>'+x[0]+'</b><div></div><a class="d" style="font-size:.8rem;padding:8px 16px">Unduh PNG</a>';g.append(c);new QRCode(c.querySelector('div'),{text:u+x[1],width:160,height:160,colorDark:'#1b4d1b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});dl(c,c.querySelector('a'),'QR_'+x[0]+'.png')})}
+</script></body></html>
